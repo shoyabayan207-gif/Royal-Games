@@ -13,9 +13,11 @@ header h1{color:#ffd700}
 .wrap{max-width:480px;margin:0 auto;padding:14px;padding-bottom:90px}
 .card{background:#161616;border:1px solid #333;border-radius:16px;padding:16px;margin-bottom:14px}
 .card h2{color:#ffd700}.card p{color:#bbb;font-size:14px}
-input{width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#222;color:#fff;margin:7px 0;font-size:16px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#222;color:#fff;margin:7px 0;font-size:16px}
 .btn{width:100%;background:linear-gradient(45deg,#ffd700,#b8860b);color:#000;border:none;padding:12px;border-radius:25px;font-weight:800;cursor:pointer;margin-top:6px}
 .btn-outline{width:100%;background:transparent;color:#ffd700;border:1px solid #ffd700;padding:11px;border-radius:25px;cursor:pointer;margin-top:8px}
+.btn-green{width:100%;background:#25D366;color:#fff;border:none;padding:12px;border-radius:25px;font-weight:800;cursor:pointer;margin-top:6px}
+.btn:disabled{opacity:.5}
 .top-bar{display:flex;justify-content:space-between;align-items:center;background:#1a1a1a;padding:12px;border-radius:12px;border:1px solid #d4af37;margin-bottom:14px}
 .top-bar b{color:#ffd700;font-size:20px}
 .page{display:none}.page.active{display:block}
@@ -30,9 +32,15 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #444;backgroun
 #wheel::after{content:"👑";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:34px;background:#000;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #ffd700}
 nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:10px 0;border-top:2px solid #d4af37}
 nav button{background:none;border:none;color:#aaa;font-size:12px;cursor:pointer}nav button.active{color:#ffd700}
-.leader{display:flex;justify-content:space-between;padding:9px;border-bottom:1px solid #222}.leader b{color:#ffd700}
+.leader{display:flex;justify-content:space-between;align-items:center;padding:9px;border-bottom:1px solid #222}.leader b{color:#ffd700}
 .small{font-size:12px;color:#888;text-align:center;margin-top:8px}
 .admin{background:#221a00;border:1px dashed #ffd700}
+.admin-row{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid #444}
+.mini{padding:6px 10px;border-radius:15px;border:1px solid #ffd700;background:transparent;color:#ffd700;cursor:pointer;font-weight:700}
+.otp-box{background:#0a2a0a;border:1px dashed #00c853;border-radius:12px;padding:12px;text-align:center;margin:10px 0}
+.otp-box b{font-size:28px;color:#ffd700;letter-spacing:5px}
+.demo-box{background:linear-gradient(45deg,#1a1a2e,#16213e);border:1px solid #00c853}
+.faq{border-bottom:1px solid #222;padding:10px 0}.faq b{color:#fff}.faq p{margin-top:4px}
 </style>
 </head>
 <body>
@@ -43,9 +51,13 @@ nav button{background:none;border:none;color:#aaa;font-size:12px;cursor:pointer}
 </header>
 <div id="loginPage" class="wrap">
 <div class="card" style="text-align:center"><h2>Welcome 👑</h2><p>Phone OTP se login karo</p></div>
-<div class="card" id="phoneBox"><h2>📱 Phone Number</h2><input id="phoneInput" maxlength="10" placeholder="10 digit number"><button class="btn" onclick="sendOTP()">OTP Bhejo 📩</button><p class="small">Demo OTP: <b style="color:#ffd700">1234</b></p></div>
-<div class="card" id="otpBox" style="display:none"><h2>🔐 OTP Daalo</h2><p id="otpText"></p><input id="otpInput" maxlength="4" placeholder="4 Digit OTP"><button class="btn" onclick="verifyOTP()">Login ✅</button><button class="btn-outline" onclick="backToPhone()">Number Badlo</button></div>
+<div class="card demo-box"><h2>🎮 Demo Account</h2><p>Bina number ke pehle try karo! 500 Free Points ke saath.</p><button class="btn" style="background:#00c853;color:#fff" onclick="demoLogin()">Demo Account Se Khelo 🚀</button><p class="small" style="color:#fff">Naam: Demo Player | Points: 500</p></div>
+<div class="card" id="phoneBox"><h2>📱 Phone Number</h2><input id="phoneInput" maxlength="10" placeholder="10 digit number" inputmode="numeric"><button class="btn" onclick="sendOTP()">OTP Bhejo 📩</button><p class="small">Demo Mode me OTP screen par hi dikhega</p></div>
+<div class="card" id="otpBox" style="display:none"><h2>🔐 OTP Daalo</h2><p id="otpText"></p>
+<div class="otp-box">📩 Tumhara OTP (Demo)<br><b id="showOTP">----</b><br><span style="font-size:12px;color:#aaa">Asli SMS ke liye paid service chahiye, isliye Demo me yahi dikh raha hai</span></div>
+<input id="otpInput" maxlength="4" placeholder="4 Digit OTP" inputmode="numeric"><button class="btn" onclick="verifyOTP()">Login ✅</button><button class="btn-outline" id="resendBtn" onclick="resendOTP()">OTP Dobara Bhejo 🔄</button><button class="btn-outline" onclick="backToPhone()">Number Badlo</button><p class="small" id="otpTry">Bache hue try: 3</p></div>
 <div class="card"><h2>👤 Guest Login</h2><input id="guestName" placeholder="Apna naam"><button class="btn-outline" onclick="guestLogin()">Guest Me Khelo 🎮</button></div>
+<div class="card"><h2>🆘 Help Chahiye?</h2><p>Koi problem ho to WhatsApp karo.</p><button class="btn-green" onclick="openWhatsApp()">WhatsApp Par Baat Karo 💬</button></div>
 <p class="small">⚠️ Hum Bank Account / ATM PIN kabhi nahi mangte. Sirf Entertainment.</p>
 </div>
 <div id="mainApp" style="display:none"><div class="wrap">
@@ -59,7 +71,18 @@ nav button{background:none;border:none;color:#aaa;font-size:12px;cursor:pointer}
 <div class="game-card" onclick="show('memory')"><span>🃏</span><h3>Memory Game</h3></div>
 </div>
 <div class="card"><h2>🏆 Leaderboard</h2><div id="homeLeader"></div></div>
-<div class="card admin" id="adminPanel" style="display:none"><h2>🔐 Boss Panel</h2><p>Sirf tumhare liye hai.</p><input id="adminName" placeholder="Player ka naam / number"><input id="adminPoints" type="number" placeholder="Kitne points? Ex: 500"><button class="btn" onclick="adminAddPoints()">Points Add Karo ➕</button><button class="btn-outline" onclick="adminReset()">Sab Points Zero Karo</button><button class="btn-outline" onclick="closeAdmin()">Band Karo ❌</button></div>
+<div class="card admin" id="adminPanel" style="display:none">
+<h2>🔐 Boss Panel - Tumhara Control</h2><p>Yahan se sabke points manage karo.</p>
+<input id="adminName" placeholder="Player ka naam / number">
+<input id="adminPoints" type="number" placeholder="Kitne points? Ex: 500">
+<button class="btn" onclick="adminAddPoints()">Points Add Karo ➕</button>
+<button class="btn" style="background:#ff4444;color:#fff" onclick="adminCutPoints()">Points Kaato ➖</button>
+<hr style="margin:12px 0;border-color:#444">
+<h3 style="color:#ffd700">👥 Sab Players</h3>
+<div id="adminList"></div>
+<button class="btn-outline" onclick="adminReset()">Sab Points Zero Karo</button>
+<button class="btn-outline" onclick="closeAdmin()">Band Karo ❌</button>
+</div>
 <button class="btn-outline" onclick="logout()">Logout</button>
 </div>
 <div id="symbol" class="page"><div class="card"><h2>🔣 Symbol Matching</h2><p>Score: <b id="symScore">0</b></p><div class="grid grid-4" id="symGrid"></div><br><button class="btn" onclick="initSymbol()">Naya Game 🔄</button></div></div>
@@ -67,31 +90,72 @@ nav button{background:none;border:none;color:#aaa;font-size:12px;cursor:pointer}
 <div id="color" class="page"><div class="card"><h2>🎨 Color Challenge</h2><h2 id="colorWord" style="text-align:center;font-size:28px;margin:10px">LAL</h2><p>Score: <b id="colorScore">0</b> | Time: <b id="colorTime">30</b>s</p><div class="grid grid-3" id="colorGrid"></div><br><button class="btn" onclick="startColor()">Start ▶️</button></div></div>
 <div id="memory" class="page"><div class="card"><h2>🃏 Memory Game</h2><p>Matched: <b id="memMatched">0</b>/8</p><div class="grid grid-4" id="memGrid"></div><br><button class="btn" onclick="initMemory()">Naya Game 🔄</button></div></div>
 <div id="leaderboard" class="page"><div class="card"><h2>🏆 Full Leaderboard</h2><div id="fullLeader"></div></div></div>
+<div id="help" class="page">
+<div class="card"><h2>🆘 Help & Support</h2><p>Koi bhi problem ho to humse baat karo.</p><button class="btn-green" onclick="openWhatsApp()">WhatsApp Par Baat Karo 💬</button><button class="btn-outline" onclick="openWhatsApp('Mujhe Royal Games me points ki problem hai')">Points Ki Problem Hai 🪙</button><button class="btn-outline" onclick="openWhatsApp('Mujhe Royal Games me login nahi ho raha')">Login Nahi Ho Raha 🔐</button></div>
+<div class="card"><h2>❓ Aam Sawal</h2>
+<div class="faq"><b>Q. Points kaise milenge?</b><p>Game khelo, Daily +100 lo, Wheel ghumao.</p></div>
+<div class="faq"><b>Q. OTP nahi aa raha?</b><p>Demo me OTP screen par hi dikhta hai, wahi daalo.</p></div>
+<div class="faq"><b>Q. Points kam ho gaye?</b><p>WhatsApp par naam + number bhejo, Boss add kar dega.</p></div>
+<div class="faq"><b>Q. Paise lagte hai kya?</b><p>Nahi, ye sirf Free Entertainment game hai.</p></div>
 </div>
-<nav><button class="active" onclick="show('home',this)">🏠<br>Home</button><button onclick="show('symbol',this)">🔣<br>Symbol</button><button onclick="show('wheel',this)">🎡<br>Wheel</button><button onclick="show('color',this)">🎨<br>Color</button><button onclick="show('memory',this)">🃏<br>Memory</button><button onclick="show('leaderboard',this)">🏆<br>Top</button></nav>
+<div class="card"><h2>📜 Rules</h2><p>1. Ye sirf masti ke liye hai.<br>2. Kisi ko apna OTP / Bank PIN mat do.<br>3. Fake account banane par block kar diya jayega.</p></div>
+</div>
+</div>
+<nav><button class="active" onclick="show('home',this)">🏠<br>Home</button><button onclick="show('symbol',this)">🔣<br>Symbol</button><button onclick="show('wheel',this)">🎡<br>Wheel</button><button onclick="show('memory',this)">🃏<br>Memory</button><button onclick="show('leaderboard',this)">🏆<br>Top</button><button onclick="show('help',this)">🆘<br>Help</button></nav>
 </div>
 <script>
-// TUMHARA SECRET PIN = 1818 (atharah atharah)
 let ADMIN_PIN = "1818";
+let SUPPORT_NUMBER = "919991665114";
 let logoClick = 0;
-function secretAdmin(){logoClick++;if(logoClick>=5){logoClick=0;let pin=prompt("🔐 Boss PIN Daalo (4 Digit)");if(pin===ADMIN_PIN){document.getElementById('adminPanel').style.display='block';alert("Welcome Boss 👑");document.getElementById('adminPanel').scrollIntoView();}else{alert("Galat PIN! ❌");}}}
+function secretAdmin(){logoClick++;if(logoClick>=5){logoClick=0;let pin=prompt("🔐 Boss PIN Daalo (4 Digit)");if(pin===ADMIN_PIN){document.getElementById('adminPanel').style.display='block';renderAdminList();alert("Welcome Boss 👑");document.getElementById('adminPanel').scrollIntoView();}else{alert("Galat PIN! ❌");}}}
 function closeAdmin(){document.getElementById('adminPanel').style.display='none';}
+function openWhatsApp(msg){
+  let text = msg || "Namaste! Mujhe Royal Games me help chahiye";
+  window.open("https://wa.me/"+SUPPORT_NUMBER+"?text="+encodeURIComponent(text),"_blank");
+}
 let points=parseInt(localStorage.getItem('rg_points')||'0');
 let myName=localStorage.getItem('rg_name')||'Player';
 let myPhone=localStorage.getItem('rg_phone')||'';
 let leaders=JSON.parse(localStorage.getItem('rg_leaders')||'[{"name":"Ayan","pts":1250},{"name":"Shoyab","pts":980},{"name":"Prince","pts":760}]');
+function saveLeaders(){localStorage.setItem('rg_leaders',JSON.stringify(leaders));}
 function updateUI(){document.getElementById('points').innerText=points;document.getElementById('playerName').innerText=myName;document.getElementById('welcomeName').innerText=myName;document.getElementById('playerPhone').innerText=myPhone?'+91 '+myPhone:'Guest';localStorage.setItem('rg_points',points);renderLeader();}
 function renderLeader(){let all=[...leaders,{name:myName,pts:points}].sort((a,b)=>b.pts-a.pts).slice(0,5);let h=all.map((l,i)=>`<div class="leader"><span>${i==0?'🥇':i==1?'🥈':i==2?'🥉':'👤'} ${l.name}</span><b>${l.pts} pts</b></div>`).join('');document.getElementById('homeLeader').innerHTML=h;document.getElementById('fullLeader').innerHTML=h;}
-function sendOTP(){let ph=document.getElementById('phoneInput').value.trim();if(ph.length!=10){alert('Sahi 10 digit number dalo!');return;}myPhone=ph;document.getElementById('otpText').innerText='+91 '+ph.slice(0,3)+'*****'+ph.slice(8)+' par OTP bheja';document.getElementById('phoneBox').style.display='none';document.getElementById('otpBox').style.display='block';alert('Demo OTP: 1234');}
+function renderAdminList(){
+  let html = `<div class="admin-row"><span>👑 ${myName} (Tum) - <b style="color:#ffd700">${points} pts</b></span><button class="mini" onclick="document.getElementById('adminName').value='${myName}'">Select</button></div>`;
+  html += leaders.map((l,i)=>`<div class="admin-row"><span>👤 ${l.name} - <b style="color:#ffd700">${l.pts} pts</b></span><div><button class="mini" onclick="quickAdd(${i},100)">+100</button> <button class="mini" onclick="quickAdd(${i},-100)">-100</button> <button class="mini" onclick="deletePlayer(${i})">❌</button></div></div>`).join('');
+  document.getElementById('adminList').innerHTML = html;
+}
+function quickAdd(i,n){leaders[i].pts = Math.max(0, leaders[i].pts + n); saveLeaders(); updateUI(); renderAdminList();}
+function deletePlayer(i){if(confirm(leaders[i].name+' ko hatana hai?')){leaders.splice(i,1); saveLeaders(); updateUI(); renderAdminList();}}
+let currentOTP = "";
+let otpTries = 3;
+let resendTimer = null;
+function makeOTP(){ return Math.floor(1000 + Math.random()*9000).toString(); }
+function sendOTP(){
+  let ph=document.getElementById('phoneInput').value.trim();
+  if(ph.length!=10 || isNaN(ph)){alert('Sahi 10 digit number dalo!');return;}
+  myPhone=ph; currentOTP = makeOTP(); otpTries = 3;
+  document.getElementById('otpText').innerText='+91 '+ph.slice(0,3)+'*****'+ph.slice(8)+' par OTP bheja gaya hai';
+  document.getElementById('showOTP').innerText = currentOTP;
+  document.getElementById('otpTry').innerText = 'Bache hue try: 3';
+  document.getElementById('otpInput').value='';
+  document.getElementById('phoneBox').style.display='none';
+  document.getElementById('otpBox').style.display='block';
+  startResendTimer();
+}
+function resendOTP(){ currentOTP = makeOTP(); otpTries = 3; document.getElementById('showOTP').innerText = currentOTP; document.getElementById('otpTry').innerText = 'Bache hue try: 3'; document.getElementById('otpInput').value=''; alert('Naya OTP bheja gaya! Demo OTP: '+currentOTP); startResendTimer(); }
+function startResendTimer(){ let btn=document.getElementById('resendBtn'); let s=30; btn.disabled=true; btn.innerText='Dobara bhejne ke liye '+s+' sec ruko'; clearInterval(resendTimer); resendTimer=setInterval(()=>{ s--; btn.innerText='Dobara bhejne ke liye '+s+' sec ruko'; if(s<=0){ clearInterval(resendTimer); btn.disabled=false; btn.innerText='OTP Dobara Bhejo 🔄'; } },1000); }
 function backToPhone(){document.getElementById('phoneBox').style.display='block';document.getElementById('otpBox').style.display='none';}
-function verifyOTP(){if(document.getElementById('otpInput').value=='1234'){myName='Player '+myPhone.slice(6);localStorage.setItem('rg_name',myName);localStorage.setItem('rg_phone',myPhone);loginSuccess();}else alert('Galat OTP! Demo 1234 hai');}
+function verifyOTP(){ let v=document.getElementById('otpInput').value.trim(); if(v===currentOTP){ myName='Player '+myPhone.slice(6); localStorage.setItem('rg_name',myName); localStorage.setItem('rg_phone',myPhone); loginSuccess(); } else { otpTries--; if(otpTries<=0){ alert('3 baar galat ho gaya! Dobara OTP bhejo'); backToPhone(); } else { document.getElementById('otpTry').innerText='Bache hue try: '+otpTries; alert('Galat OTP! Sahi OTP upar wale box me hai: '+currentOTP); } } }
 function guestLogin(){let n=document.getElementById('guestName').value.trim();if(!n){alert('Naam likho!');return;}myName=n;myPhone='';localStorage.setItem('rg_name',n);loginSuccess();}
+function demoLogin(){ myName='Demo Player'; myPhone='Demo'; localStorage.setItem('rg_name',myName); localStorage.setItem('rg_phone',''); if(points<500){ points=500; } loginSuccess(); alert('🎮 Demo Account me Welcome! Tumhe 500 Points mile!'); }
 function loginSuccess(){document.getElementById('loginPage').style.display='none';document.getElementById('mainApp').style.display='block';updateUI();initSymbol();initMemory();}
 function logout(){localStorage.removeItem('rg_name');location.reload();}
 function addPoints(n){points+=n;updateUI();}
 function dailyBonus(){addPoints(100);alert('🎉 +100 Points!');}
-function adminAddPoints(){let pts=parseInt(document.getElementById('adminPoints').value);let name=document.getElementById('adminName').value.trim();if(!pts){alert('Points likho!');return;}if(name && name!==myName){leaders.push({name:name,pts:pts});localStorage.setItem('rg_leaders',JSON.stringify(leaders));}else{points+=pts;}updateUI();alert('✅ '+pts+' Points Add Ho Gaye!');closeAdmin();}
-function adminReset(){points=0;updateUI();alert('Points Zero Kar Diye');closeAdmin();}
+function adminAddPoints(){ let pts=parseInt(document.getElementById('adminPoints').value); let name=document.getElementById('adminName').value.trim(); if(!pts){alert('Points likho!');return;} if(!name || name===myName){ points+=pts; } else{ let f=leaders.find(l=>l.name.toLowerCase()===name.toLowerCase()); if(f){ f.pts+=pts; } else { leaders.push({name:name,pts:pts}); } saveLeaders(); } updateUI(); renderAdminList(); alert('✅ '+pts+' Points Add Ho Gaye!'); }
+function adminCutPoints(){ let pts=parseInt(document.getElementById('adminPoints').value); let name=document.getElementById('adminName').value.trim(); if(!pts){alert('Points likho!');return;} if(!name || name===myName){ points=Math.max(0,points-pts); } else{ let f=leaders.find(l=>l.name.toLowerCase()===name.toLowerCase()); if(f){ f.pts=Math.max(0,f.pts-pts); saveLeaders(); } else { alert('Player nahi mila!'); return; } } updateUI(); renderAdminList(); alert('✅ '+pts+' Points Kaat Diye!'); }
+function adminReset(){if(confirm('Sab zero karna hai?')){points=0;leaders=leaders.map(l=>({name:l.name,pts:0}));saveLeaders();updateUI();renderAdminList();alert('Points Zero Kar Diye');}}
 function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
 let symFirst=null;function initSymbol(){let syms=['⭐','👑','💎','🍀','🔥','⚡','🌙','🎯'];let arr=[...syms,...syms].sort(()=>Math.random()-.5);let g=document.getElementById('symGrid');g.innerHTML='';document.getElementById('symScore').innerText=0;arr.forEach(s=>{let d=document.createElement('div');d.className='tile';d.dataset.v=s;d.innerText='?';d.onclick=()=>{if(d.classList.contains('matched'))return;d.innerText=s;if(!symFirst){symFirst=d;}else{if(symFirst.dataset.v==s){d.classList.add('matched');symFirst.classList.add('matched');addPoints(20);document.getElementById('symScore').innerText=parseInt(document.getElementById('symScore').innerText)+20;symFirst=null;}else{let a=symFirst;setTimeout(()=>{a.innerText='?';d.innerText='?';},500);symFirst=null;}}};g.appendChild(d);});}
 let deg=0;function spinWheel(){deg+=1080+Math.floor(Math.random()*360);document.getElementById('wheel').style.transform=`rotate(${deg}deg)`;setTimeout(()=>{let prizes=[10,50,0,100,20,0,200,30];let p=prizes[Math.floor(Math.random()*prizes.length)];if(p>0){addPoints(p);document.getElementById('wheelResult').innerText=`🎉 +${p} Points!`;}else{document.getElementById('wheelResult').innerText='😅 Phir try karo!';}},4000);}
