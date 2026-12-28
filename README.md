@@ -1,2 +1,2 @@
 # Royal-Games
-Royal Games - Free Entertainment Gaming Website
+Royal Games - Gaming Website
