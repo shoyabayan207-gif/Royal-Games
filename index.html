@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>👑 Royal Games - Pro</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0b25;color:#fff;font-family:Arial;text-align:center}
+.top{background:linear-gradient(90deg,#ff0055,#ffaa00);padding:12px;font-weight:bold;font-size:20px;position:sticky;top:0}
+.box{max-width:420px;margin:auto;padding:12px}
+.card{background:#1c1c45;border-radius:16px;padding:14px;margin:12px 0}
+input{width:92%;padding:13px;margin:6px;border-radius:10px;border:none;font-size:15px}
+.btn{padding:13px 20px;background:gold;border:none;border-radius:10px;font-weight:bold;font-size:16px;margin:5px}
+.btn2{background:#00e676}.btn3{background:#ff1744;color:#fff}
+.ludo-board{width:300px;height:300px;background:#fff;margin:10px auto;border-radius:12px;position:relative;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);overflow:hidden}
+.path{background:#eee}.red{background:#ff1744}.green{background:#00c853}.yellow{background:#ffea00}.blue{background:#2979ff}
+.token{width:22px;height:22px;border-radius:50%;border:2px solid #fff;position:absolute;z-index:5;transition:0.3s}
+.diceBig{font-size:60px}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mcard{background:#fff;color:#000;font-size:26px;padding:16px 0;border-radius:10px}
+</style></head>
+<body>
+<div class="top">👑 ROYAL GAMES - DEMO ONLY</div>
+
+<div id="loginBox" class="box">
+<div class="card"><h1>👑 ROYAL GAMES</h1><p>100 Free Demo Coins lekar khelo<br><b style="color:yellow">Real Paisa Nahi - Sirf Masti</b></p>
+<input id="phone" placeholder="Phone Number">
+<input id="pass" type="password" placeholder="Password (4+ digit)">
+<br><button class="btn" onclick="register()">REGISTER</button>
+<button class="btn btn2" onclick="login()">LOGIN</button>
+<p id="msg"></p></div></div>
+
+<div id="mainBox" class="box" style="display:none">
+<div class="card"><h2>Welcome 👋 <span id="u"></span></h2>
+<h2>💰 <span id="coins">100</span> Demo Coins</h2>
+<button class="btn btn2" onclick="showW()">💸 DEMO WITHDRAW</button>
+<button class="btn btn3" onclick="logout()">LOGOUT</button>
+<div id="wBox" style="display:none;margin-top:10px">
+<input id="wAmt" placeholder="Kitne Coin?"><input id="wName" placeholder="Naam">
+<button class="btn btn2" onclick="doW()">REQUEST SEND</button><p id="wMsg"></p>
+</div></div>
+
+<div class="card"><h2>🎲 LUDO KING</h2>
+<div class="ludo-board" id="board">
+<div style="grid-column:1/7;grid-row:1/7;background:#ff1744;border-radius:12px"></div>
+<div style="grid-column:10/16;grid-row:1/7;background:#00c853;border-radius:12px"></div>
+<div style="grid-column:1/7;grid-row:10/16;background:#ffea00;border-radius:12px"></div>
+<div style="grid-column:10/16;grid-row:10/16;background:#2979ff;border-radius:12px"></div>
+<div style="grid-column:7/10;grid-row:7/10;background:gold"></div>
+</div>
+<p>Goti Position: <b id="pos">Start</b> | Dice: <b id="dice">🎲</b></p>
+<div class="diceBig" id="diceBig">🎲</div>
+<button class="btn" onclick="rollLudo()">🎲 DICE ROLL - FREE</button>
+<p id="ludoMsg">Dice dabao, goti chalegi!</p>
+<div id="myToken" class="token" style="background:red;left:20px;top:20px"></div>
+</div>
+
+<div class="card"><h2>🔢 NUMBER GUESS</h2><p>1 se 10 me number guess karo</p>
+<input id="guess" type="number" placeholder="1-10 likho">
+<br><button class="btn" onclick="playGuess()">GUESS - 10 Coins</button><p id="guessMsg"></p></div>
+
+<div class="card"><h2>🧠 MEMORY MATCH</h2><p>Jodi milao = +20 Coins</p>
+<div class="mgrid" id="cards"></div><br>
+<button class="btn" onclick="startMem()">NEW GAME</button><p id="memMsg"></p></div>
+<p style="font-size:12px;color:#aaa">⚠️ Ye sirf Demo Game hai. Koi Real Paisa nahi lagta, nahi milta.</p>
+</div>
+
+<script>
+let coins=100, pos=0, token=document.getElementById('myToken');
+function save(){localStorage.setItem('royal_coins',coins);document.getElementById('coins').innerText=coins}
+function register(){let p=phone.value,pw=pass.value;if(p.length<10||pw.length<4){msg.innerText="Sahi number + 4 digit password dalo";return}localStorage.setItem('royal_user',p);localStorage.setItem('royal_pass',pw);localStorage.setItem('royal_coins','100');msg.innerText="✅ Register Ho Gaya! Ab LOGIN dabao"}
+function login(){if(phone.value==localStorage.getItem('royal_user')&&pass.value==localStorage.getItem('royal_pass')){coins=parseInt(localStorage.getItem('royal_coins')||100);loginBox.style.display='none';mainBox.style.display='block';u.innerText=phone.value;save()}else msg.innerText="Galat! Pehle Register karo"}
+function logout(){location.reload()}
+function showW(){wBox.style.display=wBox.style.display=='none'?'block':'none'}
+function doW(){let a=parseInt(wAmt.value||0);if(a<=0||a>coins){wMsg.innerText="Itne coin nahi hain!";return}coins-=a;save();wMsg.innerText="✅ Demo Request Sent! "+a+" Coins. Real Paisa Nahi Milega."}
+function rollLudo(){let d=Math.floor(Math.random()*6)+1;dice.innerText=d;diceBig.innerText=['','⚀','⚁','⚂','⚃','⚄','⚅'][d];pos+=d;if(pos>52){pos=52}posEl();let x=20+ (pos%10)*26;let y=20+ Math.floor(pos/10)*45;token.style.left=x+'px';token.style.top=y+'px';
+if(d==6){coins+=20;save();ludoMsg.innerText="🎉 6 AAYA! Goti aage badhi +20 Coins!"}else{ludoMsg.innerText="Dice "+d+" aaya! Goti "+pos+" pe pahunch gayi"}}
+function posEl(){document.getElementById('pos').innerText=pos}
+function playGuess(){if(coins<10){guessMsg.innerText="Coin khatam!";return}coins-=10;let ans=Math.floor(Math.random()*10)+1;let g=parseInt(guess.value);if(g==ans){coins+=30;guessMsg.innerText="🎉 SAHI! Number "+ans+" tha! +30 Coins"}else guessMsg.innerText="❌ Galat! Sahi tha "+ans+" -10 Coins";save()}
+let emojis=['🍎','🍎','🍌','🍌','⭐','⭐','❤️','❤️','🍇','🍇','🐶','🐶','🚗','🚗','⚽','⚽'];let first=null,lock=false,matched=0;
+function startMem(){matched=0;memMsg.innerText="Jodi dhundo!";emojis.sort(()=>Math.random()-0.5);cards.innerHTML='';emojis.forEach(e=>{let d=document.createElement('div');d.className='mcard';d.innerText='?';d.onclick=()=>{if(lock||d.innerText!='?')return;d.innerText=e;if(!first){first=d}else{if(first.innerText==e){matched++;first=null;if(matched==8){coins+=20;save();memMsg.innerText="🎉 JEET GAYE! +20 Coins!"}}else{lock=true;let f=first;first=null;setTimeout(()=>{d.innerText='?';f.innerText='?';lock=false},600)}};cards.appendChild(d)})}
+startMem();
+</script></body></html>
