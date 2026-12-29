@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>👑 Royal Games</title>
+<style>
+body{background:#0f0f2a;color:#fff;font-family:sans-serif;text-align:center;padding:15px}
+.box{background:#1e1e4a;padding:18px;border-radius:15px;max-width:380px;margin:auto}
+input{width:90%;padding:12px;margin:7px;border-radius:8px;border:none}
+button{padding:12px 18px;background:gold;color:#000;font-weight:bold;border:none;border-radius:8px;margin:5px;cursor:pointer}
+.game{background:#2a2a5a;padding:14px;border-radius:12px;margin:10px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.card{background:#fff;color:#000;font-size:22px;padding:15px;border-radius:8px;cursor:pointer}
+</style></head>
+<body>
+
+<div id="loginBox" class="box">
+<h1>👑 ROYAL GAMES</h1><p>Login karke khelo - 100 Free Demo Coins</p>
+<input id="phone" placeholder="Phone Number">
+<input id="pass" type="password" placeholder="Password">
+<br><button onclick="register()">REGISTER</button>
+<button onclick="login()">LOGIN</button>
+<p id="msg"></p><p style="font-size:12px">⚠️ Sirf Demo Game Hai - Real Paisa Nahi</p>
+</div>
+
+<div id="mainBox" class="box" style="display:none">
+<h2>Welcome 👋 <span id="u"></span></h2>
+<h3>💰 Coins: <span id="coins">100</span></h3>
+<button onclick="showWithdraw()" style="background:#00e676">💸 WITHDRAW (DEMO)</button>
+<button onclick="logout()" style="background:red;color:#fff">LOGOUT</button>
+
+<div id="withdrawBox" class="game" style="display:none">
+<h3>Demo Withdraw</h3>
+<input id="wAmt" placeholder="Kitne Coin Withdraw Karne Hain?">
+<input id="wName" placeholder="Naam">
+<button onclick="doWithdraw()">REQUEST SEND</button>
+<p id="wMsg"></p>
+</div>
+
+<div class="game"><h3>🎲 1. LUDO - Dice Game</h3>
+<p>Dice: <b id="dice">-</b></p>
+<button onclick="playLudo()">DICE ROLL - Free</button><p id="ludoMsg"></p></div>
+
+<div class="game"><h3>🔢 2. NUMBER GUESS</h3>
+<p>1 se 10 me Number Socho!</p>
+<input id="guess" type="number" placeholder="1-10">
+<button onclick="playGuess()">GUESS - 10 Coins</button><p id="guessMsg"></p></div>
+
+<div class="game"><h3>🧠 3. MEMORY MATCH</h3>
+<p>Jodi Milao - Jeeto 20 Coins</p>
+<div class="cards" id="cards"></div>
+<button onclick="startMemory()">NEW GAME</button><p id="memMsg"></p></div>
+</div>
+
+<script>
+let coins=100;
+function save(){localStorage.setItem('royal_coins',coins);document.getElementById('coins').innerText=coins;}
+function register(){
+let p=phone.value, pw=pass.value;
+if(p.length<10||pw.length<4){msg.innerText="Sahi number + password dalo!";return;}
+localStorage.setItem('royal_user',p);localStorage.setItem('royal_pass',pw);localStorage.setItem('royal_coins','100');
+msg.innerText="Register Ho Gaya ✅ Ab LOGIN dabao";}
+function login(){
+if(phone.value==localStorage.getItem('royal_user')&&pass.value==localStorage.getItem('royal_pass')){
+coins=parseInt(localStorage.getItem('royal_coins')||100);
+loginBox.style.display='none';mainBox.style.display='block';u.innerText=phone.value;save();
+}else msg.innerText="Galat Number/Password! Pehle Register karo";}
+function logout(){location.reload();}
+function showWithdraw(){withdrawBox.style.display='block';}
+function doWithdraw(){
+let a=parseInt(wAmt.value||0);
+if(a<=0||a>coins){wMsg.innerText="Itne Coin nahi hain!";return;}
+coins-=a;save();wMsg.innerText="✅ Demo Request Sent! "+a+" Coins - Real Paisa Nahi Milega, Ye Sirf Demo Hai.";}
+function playLudo(){
+let d=Math.floor(Math.random()*6)+1;dice.innerText=d;
+if(d==6){coins+=20;save();ludoMsg.innerText="🎉 6 Aaya! +20 Coins!";}
+else ludoMsg.innerText="Dice: "+d+" - Koi Coin Nahi, Phir Try Karo!";}
+function playGuess(){
+if(coins<10){guessMsg.innerText="Coin Khatam!";return;}
+coins-=10;let ans=Math.floor(Math.random()*10)+1;let g=parseInt(guess.value);
+if(g==ans){coins+=30;guessMsg.innerText="🎉 Sahi! Number "+ans+" tha! +30 Coins!";}
+else guessMsg.innerText="Galat! Sahi Number "+ans+" tha. -10 Coins";save();}
+let emojis=['🍎','🍎','🍌','🍌','⭐','⭐','❤️','❤️'];let first=null,lock=false,matched=0;
+function startMemory(){matched=0;memMsg.innerText="";emojis.sort(()=>Math.random()-0.5);cards.innerHTML='';
+emojis.forEach((e,i)=>{let d=document.createElement('div');d.className='card';d.innerText='?';d.onclick=()=>{
+if(lock||d.innerText!='?')return;d.innerText=e;
+if(!first){first=d;}else{if(first.innerText==e){matched++;first=null;if(matched==4){coins+=20;save();memMsg.innerText="🎉 Jeet Gaye! +20 Coins!";}}else{lock=true;let f=first;first=null;setTimeout(()=>{d.innerText='?';f.innerText='?';lock=false;},600);}}};cards.appendChild(d);});}
+startMemory();
+</script></body></html>
