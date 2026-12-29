@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>👑 Royal Games - Demo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b25;color:#fff;font-family:Arial;text-align:center;padding-bottom:30px}
+.top{background:linear-gradient(90deg,#ff0055,#ffaa00);padding:13px;font-weight:bold;font-size:20px;position:sticky;top:0;z-index:10}
+.box{max-width:430px;margin:auto;padding:12px}
+.card{background:#1c1c45;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 4px 20px rgba(0,0,0,0.3)}
+input{width:92%;padding:14px;margin:7px;border-radius:11px;border:none;font-size:15px;outline:none}
+.btn{padding:14px 22px;background:#ffc107;color:#000;border:none;border-radius:11px;font-weight:bold;font-size:16px;margin:5px;cursor:pointer}
+.btn-green{background:#00e676}
+.btn-red{background:#ff1744;color:#fff}
+.btn-blue{background:#2979ff;color:#fff}
+.big{font-size:19px;padding:17px 32px;width:92%}
+.diceBig{font-size:75px;margin:5px}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:10px}
+.mcard{background:#fff;color:#000;font-size:28px;padding:18px 0;border-radius:11px;cursor:pointer}
+.small{font-size:12px;color:#bbb}
+.yellow{color:#ffeb3b}
+</style>
+</head>
+<body>
+<div class="top">👑 ROYAL GAMES</div>
+
+<!-- LOGIN PAGE -->
+<div id="loginBox" class="box">
+<div class="card">
+<h1 style="margin:5px">👑 ROYAL GAMES</h1>
+<p>100 Free Demo Coins lekar khelo<br><b class="yellow">Real Paisa Nahi - Sirf Masti Ke Liye</b></p>
+<button class="btn btn-green big" onclick="guestLogin()">▶️ GUEST PLAY - Bina Login Khelo</button>
+<p class="small">Login ki jarurat nahi, seedha khelo</p>
+<hr style="border:1px solid #333">
+<input id="phone" placeholder="Phone Number">
+<input id="pass" type="password" placeholder="Password (4+ digit)">
+<br>
+<button class="btn" onclick="register()">REGISTER</button>
+<button class="btn btn-green" onclick="login()">LOGIN</button>
+<p id="msg" style="color:#ffeb3b"></p>
+</div>
+<p class="small">⚠️ Ye sirf Demo Game hai. Koi Real Paisa nahi lagta, nahi milta.</p>
+</div>
+
+<!-- MAIN GAME PAGE -->
+<div id="mainBox" class="box" style="display:none">
+<div class="card">
+<h2 style="margin:5px">Welcome 👋 <span id="u">Guest</span></h2>
+<h2>💰 <span id="coins">100</span> Demo Coins</h2>
+<button class="btn btn-green" onclick="showW()">💸 DEMO WITHDRAW</button>
+<button class="btn btn-red" onclick="logout()">LOGOUT</button>
+<div id="wBox" style="display:none;margin-top:10px">
+<input id="wAmt" type="number" placeholder="Kitne Coin Withdraw Karne Hai?">
+<input id="wName" placeholder="Apna Naam Likho">
+<button class="btn btn-green" onclick="doW()">REQUEST SEND</button>
+<p id="wMsg" style="color:#ffeb3b"></p>
+</div>
+</div>
+
+<div class="card">
+<h2>🎲 LUDO KING</h2>
+<div class="diceBig" id="diceBig">🎲</div>
+<p>Dice: <b id="dice">-</b> | Goti Position: <b id="pos">Start</b></p>
+<button class="btn" onclick="rollLudo()">🎲 DICE ROLL - FREE</button>
+<p id="ludoMsg" style="color:#ffeb3b">Dice dabao, goti aage badhegi!</p>
+</div>
+
+<div class="card">
+<h2>🔢 NUMBER GUESS</h2>
+<p>1 se 10 ke beech number guess karo<br>Jeeto to <b class="yellow">+30 Coins</b></p>
+<input id="guess" type="number" placeholder="1 se 10 tak number likho">
+<br>
+<button class="btn btn-blue" onclick="playGuess()">GUESS - 10 Coins</button>
+<p id="guessMsg" style="color:#ffeb3b"></p>
+</div>
+
+<div class="card">
+<h2>🧠 MEMORY MATCH</h2>
+<p>Sahi jodi milao = <b class="yellow">+20 Coins</b></p>
+<div class="mgrid" id="cards"></div>
+<br>
+<button class="btn" onclick="startMem()">NEW GAME</button>
+<p id="memMsg" style="color:#ffeb3b"></p>
+</div>
+
+<p class="small">⚠️ Demo Game - Real Paisa Nahi Lagta, Real Paisa Nahi Milta.</p>
+</div>
+
+<script>
+let coins = 100;
+let pos = 0;
+
+function save(){
+  localStorage.setItem('royal_coins', coins);
+  document.getElementById('coins').innerText = coins;
+}
+
+function guestLogin(){
+  coins = 100;
+  document.getElementById('loginBox').style.display = 'none';
+  document.getElementById('mainBox').style.display = 'block';
+  document.getElementById('u').innerText = 'Guest';
+  save();
+}
+
+function register(){
+  let p = document.getElementById('phone').value;
+  let pw = document.getElementById('pass').value;
+  if(p.length < 10 || pw.length < 4){
+    document.getElementById('msg').innerText = "Sahi 10 digit number + 4 digit password dalo";
+    return;
+  }
+  localStorage.setItem('royal_user', p);
+  localStorage.setItem('royal_pass', pw);
+  localStorage.setItem('royal_coins', '100');
+  document.getElementById('msg').innerText = "✅ Register Ho Gaya! Ab LOGIN dabao";
+}
+
+function login(){
+  let p = document.getElementById('phone').value;
+  let pw = document.getElementById('pass').value;
+  if(p == localStorage.getItem('royal_user') && pw == localStorage.getItem('royal_pass')){
+    coins = parseInt(localStorage.getItem('royal_coins') || 100);
+    document.getElementById('loginBox').style.display = 'none';
+    document.getElementById('mainBox').style.display = 'block';
+    document.getElementById('u').innerText = p;
+    save();
+  } else {
+    document.getElementById('msg').innerText = "Galat! Pehle REGISTER dabao, phir wahi number-password se LOGIN karo";
+  }
+}
+
+function logout(){ location.reload(); }
+
+function showW(){
+  let b = document.getElementById('wBox');
+  b.style.display = (b.style.display == 'none' ? 'block' : 'none');
+}
+
+function doW(){
+  let a = parseInt(document.getElementById('wAmt').value || 0);
+  if(a <= 0 || a > coins){
+    document.getElementById('wMsg').innerText = "Itne coin nahi hain!";
+    return;
+  }
+  coins = coins - a;
+  save();
+  document.getElementById('wMsg').innerText = "✅ Demo Request Sent! " + a + " Coins. Ye Real Paisa Nahi Hai.";
+}
+
+function rollLudo(){
+  let d = Math.floor(Math.random()*6) + 1;
+  document.getElementById('dice').innerText = d;
+  let faces = ['','⚀','⚁','⚂','⚃','⚄','⚅'];
+  document.getElementById('diceBig').innerText = faces[d];
+  pos = pos + d;
+  document.getElementById('pos').innerText = pos;
+  if(d == 6){
+    coins = coins + 20;
+    save();
+    document.getElementById('ludoMsg').innerText = "🎉 6 AAYA! Goti aage badhi +20 Coins!";
+  } else {
+    document.getElementById('ludoMsg').innerText = "Dice " + d + " aaya! Goti " + pos + " pe pahunch gayi";
+  }
+}
+
+function playGuess(){
+  if(coins < 10){
+    document.getElementById('guessMsg').innerText = "Coin khatam! Ludo khelo";
+    return;
+  }
+  coins = coins - 10;
+  let ans = Math.floor(Math.random()*10) + 1;
+  let g = parseInt(document.getElementById('guess').value);
+  if(g == ans){
+    coins = coins + 30;
+    document.getElementById('guessMsg').innerText = "🎉 SAHI! Number " + ans + " tha! +30 Coins";
+  } else {
+    document.getElementById('guessMsg').innerText = "❌ Galat! Sahi number " + ans + " tha. -10 Coins";
+  }
+  save();
+}
+
+let emojis = ['🍎','🍎','🍌','🍌','⭐','⭐','❤️','❤️','🍇','🍇','🐶','🐶','🚗','🚗','⚽','⚽'];
+let first = null;
+let lock = false;
+let matched = 0;
+
+function startMem(){
+  matched = 0;
+  first = null;
+  document.getElementById('memMsg').innerText = "Jodi dhundo!";
+  emojis.sort(()=> Math.random() - 0.5);
+  let box = document.getElementById('cards');
+  box.innerHTML = '';
+  emojis.forEach(function(e){
+    let d = document.createElement('div');
+    d.className = 'mcard';
+    d.innerText = '?';
+    d.onclick = function(){
+      if(lock || d.innerText != '?') return;
+      d.innerText = e;
+      if(!first){ first = d; }
+      else {
+        if(first.innerText == e){
+          matched++;
+          first = null;
+          if(matched == 8){
+            coins = coins + 20;
+            save();
+            document.getElementById('memMsg').innerText = "🎉 JEET GAYE! +20 Coins!";
+          }
+        } else {
+          lock = true;
+          let f = first;
+          first = null;
+          setTimeout(function(){ d.innerText='?'; f.innerText='?'; lock=false; }, 600);
+        }
+      }
+    };
+    box.appendChild(d);
+  });
+}
+startMem();
+</script>
+</body>
+</html>
